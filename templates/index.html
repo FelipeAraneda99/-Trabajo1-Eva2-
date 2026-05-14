@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Página Profesional por Felipe Araneda</title>
+  <meta name="author" content="Felipe Araneda" />
+  <link rel="icon" href="/static/favicon.ico" />
+  <link rel="stylesheet" href="/static/style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="hero" id="top">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Felipe Araneda</h1>
+        <h2>Desarrollador Web Profesional</h2>
+        <a href="#proyectos" class="btn">Explorar Proyectos</a>
+      </div>
+      <aside class="hero-card" aria-hidden="true">
+        <p class="muted">Disponible para proyectos freelance y colaboraciones</p>
+        <ul class="hero-stats">
+          <li><strong>5+</strong> años</li>
+          <li><strong>20+</strong> proyectos</li>
+          <li><strong>HTML • CSS • Flask</strong></li>
+        </ul>
+      </aside>
+    </div>
+  </header>
+
+  <nav class="main-nav" aria-label="Navegación principal">
+    <div class="container">
+      <ul class="nav-links">
+        <li><a href="#acerca" class="nav-link">Acerca</a></li>
+        <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
+        <li><a href="#contacto" class="nav-link">Contacto</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section id="acerca" class="content-section acerca">
+      <div class="container">
+        <h2>Acerca de Mí</h2>
+        <p>Con años de experiencia en el desarrollo web, me especializo en crear soluciones digitales únicas, elegantes y eficientes. Mi meta es siempre entregar proyectos de alta calidad que superen las expectativas de los clientes y resuelvan problemas reales.</p>
+      </div>
+    </section>
+
+    <section id="proyectos" class="content-section proyectos">
+      <div class="container">
+        <h2>Proyectos Recientes</h2>
+        <div class="project-grid">
+          <article class="card">
+            <div class="card-media" aria-hidden="true"></div>
+            <div class="card-body">
+              <h3>Proyecto 1</h3>
+              <p>Plataforma para la gestión de tareas en equipo con autenticación y roles.</p>
+              <a class="card-link" href="#proyectos">Ver detalles</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media" aria-hidden="true"></div>
+            <div class="card-body">
+              <h3>Proyecto 2</h3>
+              <p>Sitio web moderno para agencia de marketing con CMS personalizado.</p>
+              <a class="card-link" href="#proyectos">Ver detalles</a>
+            </div>
+          </article>
+
+          <article class="card">
+            <div class="card-media" aria-hidden="true"></div>
+            <div class="card-body">
+              <h3>Proyecto 3</h3>
+              <p>Aplicación interactiva para planificación de viajes con mapas y filtros.</p>
+              <a class="card-link" href="#proyectos">Ver detalles</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="content-section contacto">
+      <div class="container">
+        <h2>Contáctame</h2>
+        <form action="#" method="post" class="contact-form" novalidate>
+          <div class="form-row">
+            <label for="nombre">Nombre</label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu Nombre" required>
+          </div>
+          <div class="form-row">
+            <label for="email">Correo</label>
+            <input type="email" id="email" name="email" placeholder="Tu Correo Electrónico" required>
+          </div>
+          <div class="form-row">
+            <label for="mensaje">Mensaje</label>
+            <textarea id="mensaje" name="mensaje" rows="5" placeholder="Tu Mensaje" required></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary">Enviar</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <p>© 2026 Felipe Araneda | Desarrollador Web. Todos los derechos reservados.</p>
+      <p class="muted small">You are calling me from {{request.remote_addr}}</p>
+    </div>
+  </footer>
+
+  <script>
+    // Scroll suave y marcado activo con IntersectionObserver
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', e => {
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        if (target) target.scrollIntoView({behavior:'smooth', block:'start'});
+        history.replaceState(null, '', link.getAttribute('href')); // mantiene la ancla en la URL
+      });
+    });
+
+    const sections = document.querySelectorAll('main section[id]');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const obs = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        const id = entry.target.id;
+        const link = document.querySelector('.nav-link[href="#' + id + '"]');
+        if (entry.isIntersecting) {
+          navLinks.forEach(n => n.classList.remove('active'));
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { threshold: 0.5 });
+
+    sections.forEach(s => obs.observe(s));
+    document.addEventListener('DOMContentLoaded', () => {
+      const first = document.querySelector('.nav-link');
+      if (first) first.classList.add('active');
+    });
+  </script>
+</body>
+</html>
